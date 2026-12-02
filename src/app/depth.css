@@ -1,0 +1,140 @@
+/* Shared 3D depth system and the home-page scroll story (interface redesign, stage 1 and 2).
+   Scoped under .ui3d like the rest of the depth look, so public cards and small websites are not touched.
+   Pure CSS plus three tiny helpers that only write numbers into CSS variables (scroll-story.tsx, depth-tilt.tsx, reveal.tsx).
+   Everything stops moving for people who prefer less motion. */
+
+/* ---------- shared depth levels ---------- */
+.ui3d {
+  --d-perspective: 1400px;
+  --d-z1: 14px;
+  --d-z2: 34px;
+  --d-z3: 70px;
+  --d-z4: 110px;
+}
+
+/* ---------- lean toward the mouse (depth-tilt.tsx) ---------- */
+.ui3d .home-visual .stage {
+  transform: rotateX(calc(8deg + var(--ty, 0) * -7deg)) rotateY(calc(-18deg + var(--tx, 0) * 12deg)) rotateZ(2deg);
+  transition: transform 0.25s ease-out;
+}
+.ui3d .home-visual:hover .stage { transform: rotateX(calc(8deg + var(--ty, 0) * -7deg)) rotateY(calc(-18deg + var(--tx, 0) * 12deg)) rotateZ(2deg); }
+
+/* ---------- swing up into place (reveal.tsx) ---------- */
+.d-js .ui3d .d-reveal:not([data-in]) { opacity: 0; transform: perspective(900px) translateY(2.4rem) translateZ(-60px) rotateX(14deg); }
+.ui3d .d-reveal { transition: opacity 0.7s ease var(--d-delay, 0ms), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d-delay, 0ms), box-shadow 0.25s ease; }
+
+/* ---------- the scroll story ---------- */
+.ui3d .d-story { position: relative; }
+.ui3d .d-story[data-live] { height: calc(100svh + var(--scenes) * 80svh); }
+.ui3d .d-stage {
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: center; justify-items: center;
+  min-height: 34rem; overflow: hidden; border-radius: 1.8rem;
+  perspective: var(--d-perspective); perspective-origin: 50% 40%;
+}
+.ui3d .d-story[data-live] .d-stage { position: sticky; top: 0; height: 100svh; min-height: 0; border-radius: 0; }
+
+/* soft orbs far behind: they drift up slower than the page, which gives the first feeling of depth */
+.ui3d .d-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.ui3d .d-orb { position: absolute; border-radius: 50%; display: block; will-change: transform; }
+.ui3d .d-orb.o1 { width: 16rem; height: 16rem; left: -4rem; top: 12%; background: radial-gradient(circle at 30% 30%, #a5b4ff, #5b6cff 60%, transparent 72%); opacity: 0.55; transform: translateY(calc(var(--p, 0) * -22vh)); }
+.ui3d .d-orb.o2 { width: 11rem; height: 11rem; right: -2rem; top: 46%; background: radial-gradient(circle at 30% 30%, #ffd1f0, #ff6fb5 60%, transparent 72%); opacity: 0.5; transform: translateY(calc(var(--p, 0) * -34vh)); }
+.ui3d .d-orb.o3 { width: 8rem; height: 8rem; left: 38%; bottom: -3rem; background: radial-gradient(circle at 30% 30%, #b8f3ff, #38bdf8 60%, transparent 72%); opacity: 0.45; transform: translateY(calc(var(--p, 0) * -48vh)); }
+
+/* captions: the one for the scene on screen is lit */
+.ui3d .d-captions { position: relative; z-index: 2; grid-row: 2; list-style: none; margin: 0; padding: 0 1rem 1.2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; width: min(100%, 36rem); }
+.ui3d .d-cap { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.7rem; border-radius: 0.9rem; font-size: 0.82rem; line-height: 1.3; opacity: 0.45; background: var(--u-glass); border: 1px solid var(--border); transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease; }
+.ui3d .d-cap strong { display: block; font-size: 0.9rem; }
+.ui3d .d-cap-text { display: none; color: var(--muted); }
+.ui3d .d-cap-no { flex: none; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: 0.8rem; color: var(--u-btn-text); background: var(--u-btn); box-shadow: var(--u-btn-shadow); }
+.ui3d .d-story[data-active='0'] .d-cap:nth-child(1),
+.ui3d .d-story[data-active='1'] .d-cap:nth-child(2),
+.ui3d .d-story[data-active='2'] .d-cap:nth-child(3),
+.ui3d .d-story[data-active='3'] .d-cap:nth-child(4) { opacity: 1; transform: translateY(-3px); box-shadow: var(--u-shadow-2); }
+.ui3d .d-story[data-active='0'] .d-cap:nth-child(1) .d-cap-text,
+.ui3d .d-story[data-active='1'] .d-cap:nth-child(2) .d-cap-text,
+.ui3d .d-story[data-active='2'] .d-cap:nth-child(3) .d-cap-text,
+.ui3d .d-story[data-active='3'] .d-cap:nth-child(4) .d-cap-text { display: block; }
+
+/* the 3D world: a phone that turns to face you, with things flying out of it */
+.ui3d .d-scene { position: relative; z-index: 1; transform-style: preserve-3d; grid-row: 1; display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+.ui3d .d-world {
+  position: relative; width: min(54vw, 14.5rem); aspect-ratio: 9 / 18; transform-style: preserve-3d;
+  transform: rotateX(calc(12deg * (1 - var(--s1, 0)))) rotateY(calc((-42 + 42 * var(--s1, 0) + 10 * var(--s4, 0)) * 1deg)) scale(calc(0.88 + 0.12 * var(--s1, 0)));
+}
+.ui3d .d-phone {
+  position: absolute; inset: 0; padding: 0.5rem; border-radius: 2.2rem; background: linear-gradient(160deg, #2a2f45, #0b0e1a);
+  box-shadow: 0 40px 70px -20px rgba(30, 40, 120, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.12); transform-style: preserve-3d;
+}
+.ui3d .d-phone::before, .ui3d .d-phone::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #0b0e1a; }
+.ui3d .d-phone::before { transform: translateZ(-9px); }
+.ui3d .d-phone::after { transform: translateZ(-18px); background: #05070f; box-shadow: 0 30px 60px -10px rgba(20, 30, 100, 0.55); }
+.ui3d .d-screen {
+  position: relative; height: 100%; padding: 1.1rem 0.8rem 0.9rem; border-radius: 1.75rem; overflow: hidden; display: flex; flex-direction: column; gap: 0.9rem;
+  background: radial-gradient(120% 60% at 50% 0%, #6d3dff 0%, #2a1260 45%, #0d0720 100%);
+}
+.ui3d .d-card-top { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding-top: 0.7rem; color: #fff; text-align: center; }
+.ui3d .d-photo { width: 4.4rem; height: 4.4rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe0f5, #ff6fb5 55%, #8a5cff); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 10px 24px -6px rgba(255, 111, 181, 0.6); margin-bottom: 0.3rem; }
+.ui3d .d-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+.ui3d .d-role { font-size: 0.72rem; opacity: 0.75; }
+.ui3d .d-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+.ui3d .d-card-actions span { height: 2.5rem; border-radius: 0.8rem; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.18); }
+.ui3d .d-card-save { margin-top: auto; height: 2.6rem; border-radius: 0.9rem; background: linear-gradient(90deg, #8a5cff, #ff6fb5); box-shadow: 0 8px 20px -6px rgba(255, 111, 181, 0.7); }
+
+/* scene 2: the four buttons leave the screen and float in front of the phone at different depths */
+.ui3d .d-fly {
+  position: absolute; left: 50%; top: 50%; padding: 0.5rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+  color: var(--text); background: var(--u-glass); border: 1px solid var(--u-edge); box-shadow: var(--u-shadow-3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: var(--s2, 0);
+}
+.ui3d .d-fly.f1 { transform: translate3d(calc(-50% + var(--s2, 0) * -8.2rem), calc(-50% + var(--s2, 0) * -8rem), calc(var(--s2, 0) * var(--d-z3))); }
+.ui3d .d-fly.f2 { transform: translate3d(calc(-50% + var(--s2, 0) * 8rem), calc(-50% + var(--s2, 0) * -3rem), calc(var(--s2, 0) * var(--d-z4))); }
+.ui3d .d-fly.f3 { transform: translate3d(calc(-50% + var(--s2, 0) * -8rem), calc(-50% + var(--s2, 0) * 2.5rem), calc(var(--s2, 0) * var(--d-z4))); }
+.ui3d .d-fly.f4 { transform: translate3d(calc(-50% + var(--s2, 0) * 7.6rem), calc(-50% + var(--s2, 0) * 7.5rem), calc(var(--s2, 0) * var(--d-z3))); }
+
+/* scene 3: the QR code drops down from above and lands in front of the phone */
+.ui3d .d-qr {
+  position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.6rem; border-radius: 1rem;
+  background: #ffffff; box-shadow: var(--u-shadow-3); opacity: calc(var(--s3, 0) * 1.4);
+  transform: translate3d(-50%, calc(-50% + (1 - var(--s3, 0)) * -14rem), calc(var(--d-z2) + (1 - var(--s3, 0)) * 120px)) rotateX(calc((1 - var(--s3, 0)) * 55deg)) rotateY(calc(var(--s3, 0) * -10deg));
+}
+.ui3d .d-qr svg { width: 5.2rem; height: 5.2rem; display: block; fill: #12151f; }
+.ui3d .d-link { font-size: 0.68rem; font-weight: 700; color: #3f5bf0; letter-spacing: 0.02em; }
+
+/* scene 4: message bubbles float up past the phone */
+.ui3d .d-msg {
+  position: absolute; left: 50%; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 1rem 0.3rem; font-size: 0.78rem; white-space: nowrap;
+  color: var(--text); background: var(--u-glass); border: 1px solid var(--u-edge); box-shadow: var(--u-shadow-3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.ui3d .d-msg b { font-size: 0.68rem; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; }
+.ui3d .d-msg.m1 { top: 12%; opacity: calc(var(--s4, 0) * 2); transform: translate3d(calc(-50% + 4.8rem), calc((1 - var(--s4, 0)) * 7rem), var(--d-z4)); }
+.ui3d .d-msg.m2 { top: 40%; opacity: calc(var(--s4, 0) * 1.6 - 0.2); transform: translate3d(calc(-50% - 5.2rem), calc((1 - var(--s4, 0)) * 9rem), var(--d-z3)); }
+.ui3d .d-msg.m3 { top: 70%; opacity: calc(var(--s4, 0) * 1.4 - 0.3); transform: translate3d(calc(-50% + 4.6rem), calc((1 - var(--s4, 0)) * 11rem), var(--d-z4)); }
+
+/* computers: copy on the left, the 3D world on the right */
+@media (min-width: 52rem) {
+  .ui3d .d-stage { grid-template-rows: none; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1rem; padding: 0 2rem; justify-items: stretch; }
+  .ui3d .d-captions { grid-row: auto; grid-column: 1; grid-template-columns: 1fr; gap: 0.7rem; padding: 0; width: 100%; max-width: 26rem; justify-self: end; }
+  .ui3d .d-cap { padding: 0.85rem 1rem; font-size: 0.95rem; }
+  .ui3d .d-cap strong { font-size: 1.05rem; }
+  .ui3d .d-scene { grid-row: auto; grid-column: 2; }
+  .ui3d .d-world { width: min(24vw, 17rem); }
+}
+@media (max-width: 30rem) {
+  .ui3d .d-fly.f1 { transform: translate3d(calc(-50% + var(--s2, 0) * -5.4rem), calc(-50% + var(--s2, 0) * -7rem), calc(var(--s2, 0) * var(--d-z3))); }
+  .ui3d .d-fly.f2 { transform: translate3d(calc(-50% + var(--s2, 0) * 5.2rem), calc(-50% + var(--s2, 0) * -2.5rem), calc(var(--s2, 0) * var(--d-z4))); }
+  .ui3d .d-fly.f3 { transform: translate3d(calc(-50% + var(--s2, 0) * -5.2rem), calc(-50% + var(--s2, 0) * 2.5rem), calc(var(--s2, 0) * var(--d-z4))); }
+  .ui3d .d-fly.f4 { transform: translate3d(calc(-50% + var(--s2, 0) * 4.8rem), calc(-50% + var(--s2, 0) * 7rem), calc(var(--s2, 0) * var(--d-z3))); }
+  .ui3d .d-msg.m1 { transform: translate3d(calc(-50% + 3rem), calc((1 - var(--s4, 0)) * 7rem), var(--d-z4)); }
+  .ui3d .d-msg.m2 { transform: translate3d(calc(-50% - 3.2rem), calc((1 - var(--s4, 0)) * 9rem), var(--d-z3)); }
+  .ui3d .d-msg.m3 { transform: translate3d(calc(-50% + 3rem), calc((1 - var(--s4, 0)) * 11rem), var(--d-z4)); }
+}
+
+/* less motion: no tall scroll section, no moving pieces, every scene shown finished */
+@media (prefers-reduced-motion: reduce) {
+  .ui3d .d-story[data-live] { height: auto; }
+  .ui3d .d-story[data-live] .d-stage { position: relative; height: auto; min-height: 34rem; border-radius: 1.8rem; }
+  .ui3d .d-orb, .ui3d .d-world, .ui3d .d-fly, .ui3d .d-qr, .ui3d .d-msg { transition: none; }
+  .ui3d .d-cap { opacity: 1; transform: none; }
+  .ui3d .d-cap-text { display: block; }
+  .d-js .ui3d .d-reveal:not([data-in]) { opacity: 1; transform: none; }
+}

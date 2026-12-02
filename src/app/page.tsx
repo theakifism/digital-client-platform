@@ -2,6 +2,10 @@ import Link from 'next/link'
 import { BRAND } from '@/lib/brand'
 import './ui3d.css'
 import './home.css'
+import './depth.css'
+import DepthTilt from './depth-tilt'
+import HomeStory from './home-story'
+import Reveal from './reveal'
 
 const SAMPLE = process.env.NEXT_PUBLIC_SAMPLE_CARD || 'demo-card'
 
@@ -15,6 +19,7 @@ const FEATURES = [
 export default function HomePage() {
   return (
     <div className="ui3d">
+      <Reveal />
       <main className="home">
         <header className="home-head">
           <span className="logo-chip">
@@ -38,7 +43,7 @@ export default function HomePage() {
           </div>
 
           {/* A decorative stack of cards in 3D. It shows no real data. */}
-          <div className="home-visual" aria-hidden="true">
+          <DepthTilt className="home-visual">
             <div className="stage">
               <div className="layer l3" />
               <div className="layer l2" />
@@ -50,14 +55,16 @@ export default function HomePage() {
               <div className="chip chip-a">Contact saved</div>
               <div className="chip chip-b">1 tap to call</div>
             </div>
-          </div>
+          </DepthTilt>
         </section>
+
+        <HomeStory />
 
         <section>
           <h2>What you get</h2>
           <ul className="home-grid">
             {FEATURES.map((f) => (
-              <li key={f.title} className="home-tile depth-card">
+              <li key={f.title} className="home-tile depth-card d-reveal">
                 <span className="tile-icon">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>
                 </span>
@@ -70,9 +77,9 @@ export default function HomePage() {
         <section>
           <h2>How it works</h2>
           <ol className="home-steps">
-            <li className="depth-card"><span className="step-no">1</span><p>Ask for your card. Our team sets it up for you.</p></li>
-            <li className="depth-card"><span className="step-no">2</span><p>We send you a link and your login.</p></li>
-            <li className="depth-card"><span className="step-no">3</span><p>Add your photo and details, then share your link.</p></li>
+            <li className="depth-card d-reveal"><span className="step-no">1</span><p>Ask for your card. Our team sets it up for you.</p></li>
+            <li className="depth-card d-reveal"><span className="step-no">2</span><p>We send you a link and your login.</p></li>
+            <li className="depth-card d-reveal"><span className="step-no">3</span><p>Add your photo and details, then share your link.</p></li>
           </ol>
         </section>
 
