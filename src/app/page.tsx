@@ -5,21 +5,17 @@ import './home.css'
 import './depth.css'
 import DepthTilt from './depth-tilt'
 import HomeStory from './home-story'
-import Reveal from './reveal'
+import PageDepth from './page-depth'
+import DeckStory from './deck-story'
+import StepsStory from './steps-story'
+import HomeCta from './home-cta'
 
 const SAMPLE = process.env.NEXT_PUBLIC_SAMPLE_CARD || 'demo-card'
-
-const FEATURES = [
-  { title: 'A digital card', text: 'with your photo, details and one-tap buttons.', icon: 'M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M8 11h.01 M13 10h5 M13 14h5' },
-  { title: 'One personal link and QR code', text: 'to share on WhatsApp, social media or print anywhere.', icon: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2 M18 14h2 M14 18h2 M18 18h2' },
-  { title: 'Save to contacts', text: 'so people never lose your number.', icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5' },
-  { title: 'Easy updates.', text: 'Change your details any time and the card updates for everyone.', icon: 'M20 12a8 8 0 1 1-2.3-5.7 M20 4v5h-5' },
-]
 
 export default function HomePage() {
   return (
     <div className="ui3d">
-      <Reveal />
+      <PageDepth />
       <main className="home">
         <header className="home-head">
           <span className="logo-chip">
@@ -52,6 +48,9 @@ export default function HomePage() {
                 <div className="mini-actions"><span /><span /><span /><span /></div>
                 <div className="mini-save" />
               </div>
+              <div className="d-obj ob-a" style={{ ['--c1' as string]: '#6d3dff', ['--c2' as string]: '#ff6fb5' }}><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg></div>
+              <div className="d-obj ob-b" style={{ ['--c1' as string]: '#3f5bf0', ['--c2' as string]: '#38bdf8' }}><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2 M18 14h2 M14 18h2 M18 18h2" /></svg></div>
+              <div className="d-obj ob-c" style={{ ['--c1' as string]: '#e0359a', ['--c2' as string]: '#7c3aed' }}><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 6 9-6" /></svg></div>
               <div className="chip chip-a">Contact saved</div>
               <div className="chip chip-b">1 tap to call</div>
             </div>
@@ -60,28 +59,11 @@ export default function HomePage() {
 
         <HomeStory />
 
-        <section>
-          <h2>What you get</h2>
-          <ul className="home-grid">
-            {FEATURES.map((f) => (
-              <li key={f.title} className="home-tile depth-card d-reveal">
-                <span className="tile-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>
-                </span>
-                <p><strong>{f.title}</strong> {f.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <DeckStory />
 
-        <section>
-          <h2>How it works</h2>
-          <ol className="home-steps">
-            <li className="depth-card d-reveal"><span className="step-no">1</span><p>Ask for your card. Our team sets it up for you.</p></li>
-            <li className="depth-card d-reveal"><span className="step-no">2</span><p>We send you a link and your login.</p></li>
-            <li className="depth-card d-reveal"><span className="step-no">3</span><p>Add your photo and details, then share your link.</p></li>
-          </ol>
-        </section>
+        <StepsStory />
+
+        <HomeCta />
 
         <footer className="home-footer">
           <span className="muted">{BRAND.name}</span>

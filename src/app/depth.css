@@ -19,10 +19,6 @@
 }
 .ui3d .home-visual:hover .stage { transform: rotateX(calc(8deg + var(--ty, 0) * -7deg)) rotateY(calc(-18deg + var(--tx, 0) * 12deg)) rotateZ(2deg); }
 
-/* ---------- swing up into place (reveal.tsx) ---------- */
-.d-js .ui3d .d-reveal:not([data-in]) { opacity: 0; transform: perspective(900px) translateY(2.4rem) translateZ(-60px) rotateX(14deg); }
-.ui3d .d-reveal { transition: opacity 0.7s ease var(--d-delay, 0ms), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d-delay, 0ms), box-shadow 0.25s ease; }
-
 /* ---------- the scroll story ---------- */
 .ui3d .d-story { position: relative; }
 .ui3d .d-story[data-live] { height: calc(100svh + var(--scenes) * 80svh); }
@@ -136,5 +132,123 @@
   .ui3d .d-orb, .ui3d .d-world, .ui3d .d-fly, .ui3d .d-qr, .ui3d .d-msg { transition: none; }
   .ui3d .d-cap { opacity: 1; transform: none; }
   .ui3d .d-cap-text { display: block; }
-  .d-js .ui3d .d-reveal:not([data-in]) { opacity: 1; transform: none; }
+}
+
+/* ======================= front page, whole page in 3D ======================= */
+
+/* a back layer fixed behind the whole page; the orbs drift up slower than the content */
+.ui3d .d-page-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ui3d .d-pg { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.ui3d .d-pg.p1 { width: 22rem; height: 22rem; left: -7rem; top: 18%; background: radial-gradient(circle at 30% 30%, #a5b4ff, #5b6cff 60%, transparent 72%); opacity: 0.4; transform: translateY(calc(var(--page-y, 0) * -0.05px)); }
+.ui3d .d-pg.p2 { width: 15rem; height: 15rem; right: -4rem; top: 52%; background: radial-gradient(circle at 30% 30%, #ffd1f0, #ff6fb5 60%, transparent 72%); opacity: 0.38; transform: translateY(calc(var(--page-y, 0) * -0.09px)); }
+.ui3d .d-pg.p3 { width: 11rem; height: 11rem; left: 42%; top: 82%; background: radial-gradient(circle at 30% 30%, #b8f3ff, #38bdf8 60%, transparent 72%); opacity: 0.35; transform: translateY(calc(var(--page-y, 0) * -0.14px)); }
+
+/* hero: floating 3D blocks with real thickness, and the old chips keep their depth while they bob */
+@keyframes d-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+.ui3d .chip-a, .ui3d .chip-b { animation-name: d-bob; }
+.ui3d .d-obj {
+  position: absolute; width: 3.5rem; height: 3.5rem; border-radius: 1rem; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(150deg, var(--c1), var(--c2));
+  box-shadow: 1px 1px 0 rgba(0, 0, 30, 0.2), 2px 2px 0 rgba(0, 0, 30, 0.2), 3px 3px 0 rgba(0, 0, 30, 0.2), 4px 4px 0 rgba(0, 0, 30, 0.2), 5px 5px 0 rgba(0, 0, 30, 0.2), 6px 6px 0 rgba(0, 0, 30, 0.2), 0 26px 34px -8px rgba(30, 40, 120, 0.5);
+  animation: d-bob 7s ease-in-out infinite;
+}
+.ui3d .d-obj svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ui3d .d-obj.ob-a { top: 5.5rem; left: -2.8rem; transform: translateZ(120px) rotateZ(-8deg); }
+.ui3d .d-obj.ob-b { top: 46%; right: -2rem; transform: translateZ(60px) rotateZ(7deg); animation-delay: -2.5s; }
+.ui3d .d-obj.ob-c { bottom: 7.5rem; left: -2.2rem; transform: translateZ(30px) rotateZ(-5deg); animation-delay: -4.5s; }
+@media (max-width: 30rem) { .ui3d .d-obj.ob-a { left: -0.8rem; } .ui3d .d-obj.ob-b { right: -0.6rem; } .ui3d .d-obj.ob-c { left: -0.6rem; } }
+
+/* both new stories: the tall scroll section and the sticky stage come from .d-story above, here only the stage is made solo */
+.ui3d .d-story .d-stage.solo { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 0; justify-items: center; }
+.ui3d .d-story:not([data-live]) .d-stage.solo { min-height: 0; overflow: visible; display: block; }
+
+/* ---------- "What you get": a deck of cards that flip away one by one ---------- */
+.ui3d .d-deck-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); width: 100%; }
+.ui3d .d-fcard {
+  --c1: #6d3dff; --c2: #ff6fb5;
+  position: relative; display: flex; flex-direction: column; gap: 0.9rem; justify-content: center; min-height: 11rem; padding: 1.5rem; border-radius: 1.6rem; color: #fff;
+  background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: var(--u-shadow-3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.ui3d .d-fcard:nth-child(2) { --c1: #3f5bf0; --c2: #38bdf8; }
+.ui3d .d-fcard:nth-child(3) { --c1: #8a5cff; --c2: #3f5bf0; }
+.ui3d .d-fcard:nth-child(4) { --c1: #e0359a; --c2: #7c3aed; }
+.ui3d .d-ficon {
+  width: 3.8rem; height: 3.8rem; border-radius: 1.1rem; display: grid; place-items: center; background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 1px 1px 0 rgba(0, 0, 40, 0.16), 2px 2px 0 rgba(0, 0, 40, 0.16), 3px 3px 0 rgba(0, 0, 40, 0.16), 4px 4px 0 rgba(0, 0, 40, 0.16), 5px 5px 0 rgba(0, 0, 40, 0.16), 0 18px 28px -8px rgba(0, 0, 40, 0.45);
+  transform: translateZ(var(--d-z2));
+}
+.ui3d .d-ficon svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ui3d .d-ftitle { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; transform: translateZ(var(--d-z1)); }
+.ui3d .d-ftext { opacity: 0.92; transform: translateZ(var(--d-z1)); }
+.ui3d .d-dots { display: none; }
+
+.ui3d .d-story[data-live] .d-deck-stack {
+  display: block; position: relative; grid-row: 1; align-self: center; width: min(86vw, 23rem); height: min(52svh, 24rem);
+  transform-style: preserve-3d; transform: rotateX(10deg) rotateY(-14deg);
+}
+.ui3d .d-story[data-live] .d-fcard {
+  position: absolute; inset: 0; min-height: 0; transform-origin: 50% 0%; gap: 1.1rem; padding: 1.8rem;
+  transform: translate3d(0, calc(var(--pos, 0) * 1.1rem - var(--leave, 0) * 85%), calc(var(--pos, 0) * -3.2rem)) rotateX(calc(var(--leave, 0) * -80deg)) scale(calc(1 - var(--pos, 0) * 0.045));
+  opacity: calc(1 - var(--leave, 0) * 1.15);
+}
+.ui3d .d-story[data-live] .d-fcard:nth-child(1) { --pos: 0; --leave: var(--s1, 0); z-index: 4; }
+.ui3d .d-story[data-live] .d-fcard:nth-child(2) { --pos: calc(1 - var(--s1, 0)); --leave: var(--s2, 0); z-index: 3; }
+.ui3d .d-story[data-live] .d-fcard:nth-child(3) { --pos: calc(2 - var(--s1, 0) - var(--s2, 0)); --leave: var(--s3, 0); z-index: 2; }
+.ui3d .d-story[data-live] .d-fcard:nth-child(4) { --pos: calc(3 - var(--s1, 0) - var(--s2, 0) - var(--s3, 0)); --leave: 0; z-index: 1; transform: translate3d(0, calc(var(--pos, 0) * 1.1rem), calc(var(--pos, 0) * -3.2rem + var(--s4, 0) * 50px)) scale(calc(1 - var(--pos, 0) * 0.045 + var(--s4, 0) * 0.03)); }
+.ui3d .d-story[data-live] .d-ftitle { font-size: 1.5rem; }
+.ui3d .d-story[data-live] .d-ftext { font-size: 1.05rem; }
+.ui3d .d-story[data-live] .d-dots { display: flex; gap: 0.5rem; grid-row: 2; padding-bottom: 1.6rem; }
+.ui3d .d-dots i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--border); transition: transform 0.3s ease, background 0.3s ease; }
+.ui3d .d-deck[data-active='0'] .d-dots i:nth-child(1),
+.ui3d .d-deck[data-active='1'] .d-dots i:nth-child(2),
+.ui3d .d-deck[data-active='2'] .d-dots i:nth-child(3),
+.ui3d .d-deck[data-active='3'] .d-dots i:nth-child(4) { background: var(--accent); transform: scale(1.5); }
+
+/* ---------- "How it works": three blocks rise into a staircase ---------- */
+.ui3d .d-steps-world { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); width: 100%; }
+.ui3d .d-step {
+  display: flex; flex-direction: column; gap: 0.8rem; padding: 1.2rem 1.3rem; border-radius: 1.3rem; background: var(--u-solid); border: 1px solid var(--border);
+  box-shadow: 1px 1px 0 rgba(63, 91, 240, 0.28), 2px 2px 0 rgba(63, 91, 240, 0.28), 3px 3px 0 rgba(63, 91, 240, 0.28), 4px 4px 0 rgba(63, 91, 240, 0.28), 5px 5px 0 rgba(63, 91, 240, 0.28), 6px 6px 0 rgba(63, 91, 240, 0.28), var(--u-shadow-3);
+  transform-style: preserve-3d;
+}
+.ui3d .d-step p { margin: 0; }
+.ui3d .d-step-no { width: 2.8rem; height: 2.8rem; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; border-radius: 50%; color: var(--u-btn-text); background: var(--u-btn); box-shadow: var(--u-btn-shadow); transform: translateZ(var(--d-z2)); }
+
+.ui3d .d-story[data-live] .d-steps-world {
+  display: block; position: relative; grid-row: 1; align-self: center; width: min(92vw, 40rem); height: min(56svh, 26rem);
+  transform-style: preserve-3d; transform: rotateX(16deg) rotateY(-22deg);
+}
+.ui3d .d-story[data-live] .d-step {
+  --bx: 0rem; --by: 0rem; --bz: 0px; --k: 0;
+  position: absolute; left: 50%; top: 50%; width: 15rem; opacity: calc(var(--k) * 1.5);
+  transform: translate3d(calc(-50% + var(--bx)), calc(-50% + var(--by) + (1 - var(--k)) * 9rem), calc(var(--bz) - (1 - var(--k)) * 260px)) rotateX(calc((1 - var(--k)) * 50deg));
+}
+.ui3d .d-story[data-live] .d-step:nth-child(1) { --bx: -10rem; --by: 5rem; --bz: 0px; --k: var(--s1, 0); }
+.ui3d .d-story[data-live] .d-step:nth-child(2) { --bx: 0rem; --by: 0rem; --bz: 45px; --k: var(--s2, 0); }
+.ui3d .d-story[data-live] .d-step:nth-child(3) { --bx: 10rem; --by: -5rem; --bz: 90px; --k: var(--s3, 0); }
+@media (max-width: 40rem) {
+  .ui3d .d-story[data-live] .d-step { width: 14rem; }
+  .ui3d .d-story[data-live] .d-step:nth-child(1) { --bx: -2.2rem; --by: 8rem; }
+  .ui3d .d-story[data-live] .d-step:nth-child(2) { --bx: 0rem; --by: 0rem; }
+  .ui3d .d-story[data-live] .d-step:nth-child(3) { --bx: 2.2rem; --by: -8rem; }
+}
+
+/* ---------- closing card ---------- */
+.ui3d .d-cta-stage { perspective: 1200px; display: flex; justify-content: center; padding: 1.5rem 0 0.5rem; }
+.ui3d .d-cta-card {
+  width: min(100%, 40rem); padding: 2.2rem 1.6rem; border-radius: 2rem; text-align: center; color: #fff; transform-style: preserve-3d;
+  background: radial-gradient(120% 90% at 50% 0%, #6d3dff 0%, #2a1260 50%, #0d0720 100%);
+  box-shadow: var(--u-shadow-3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: rotateX(calc(var(--ty, 0) * -6deg)) rotateY(calc(var(--tx, 0) * 8deg)); transition: transform 0.2s ease-out;
+}
+.ui3d .d-cta-card h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 0 0 0.5rem; transform: translateZ(var(--d-z2)); }
+.ui3d .d-cta-card p { margin: 0 0 1.4rem; opacity: 0.85; transform: translateZ(var(--d-z1)); }
+.ui3d .d-cta-buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; transform: translateZ(var(--d-z3)); }
+.ui3d .d-cta-card .button { color: #12151f; background: #fff; box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.5), inset 0 -3px 0 rgba(0, 0, 40, 0.1); }
+.ui3d .d-cta-card .button.secondary { color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui3d .d-obj, .ui3d .chip-a, .ui3d .chip-b { animation: none; }
+  .ui3d .d-cta-card { transform: none; }
 }

@@ -7,9 +7,11 @@ import { useEffect, useRef } from 'react'
 // Phones and people who prefer less motion get no tilt at all.
 export default function DepthTilt({
   className,
+  decorative = true,
   children,
 }: {
   className?: string
+  decorative?: boolean
   children: React.ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -50,7 +52,7 @@ export default function DepthTilt({
   }, [])
 
   return (
-    <div ref={ref} className={className} aria-hidden="true">
+    <div ref={ref} className={className} aria-hidden={decorative ? 'true' : undefined}>
       {children}
     </div>
   )
