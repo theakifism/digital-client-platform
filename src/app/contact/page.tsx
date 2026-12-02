@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { BRAND } from '@/lib/brand'
 import RequestForm from './request-form'
 import '../ui3d.css'
+import '../theme.css'
 import './contact.css'
 
 export const metadata: Metadata = { title: `Request a card | ${BRAND.name}` }

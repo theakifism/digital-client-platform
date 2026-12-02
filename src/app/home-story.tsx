@@ -27,7 +27,7 @@ const QR = [
 
 export default function HomeStory() {
   return (
-    <section className="d-story-wrap" aria-labelledby="story-title">
+    <section id="how" className="d-story-wrap" aria-labelledby="story-title">
       <h2 id="story-title">See how your card works</h2>
       <ScrollStory scenes={SCENES.length} className="d-story">
         <div className="d-stage">

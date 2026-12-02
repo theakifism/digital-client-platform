@@ -1,0 +1,62 @@
+/* New hero picture and header (interface redesign). Scoped under .ui3d. */
+@property --th { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@keyframes h3-spin { to { --th: 360deg; } }
+@keyframes h3-sway { 0%, 100% { transform: rotateY(-30deg) rotateX(4deg); } 50% { transform: rotateY(-12deg) rotateX(-2deg); } }
+@keyframes h3-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+
+.ui3d .home-head { padding: 0.5rem 0.6rem 0.5rem 0.5rem; border-radius: 1.4rem; background: var(--u-glass); border: 1px solid var(--border); box-shadow: var(--u-shadow-2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.ui3d .home-nav { display: flex; align-items: center; gap: 0.5rem; }
+.ui3d .home-nav-link { display: none; padding: 0.5rem 0.8rem; font-weight: 600; text-decoration: none; color: var(--text); border-radius: 0.8rem; }
+.ui3d .home-nav-link:hover { background: rgba(255, 255, 255, 0.08); }
+@media (min-width: 40rem) { .ui3d .home-nav-link { display: inline-block; } }
+.ui3d .home-eyebrow { display: inline-block; margin: 0 0 1rem; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d8cbff; background: rgba(166, 139, 255, 0.16); border: 1px solid rgba(166, 139, 255, 0.35); border-radius: 999px; box-shadow: 0 0 24px rgba(124, 77, 255, 0.35); }
+
+/* ---------- the scene ---------- */
+.ui3d .h3-scene { position: relative; height: 31rem; display: grid; place-items: center; perspective: 1500px; }
+.ui3d .h3-tilt { transform-style: preserve-3d; transform: rotateX(calc(var(--ty, 0) * -9deg)) rotateY(calc(var(--tx, 0) * 14deg)); transition: transform 0.25s ease-out; }
+.ui3d .h3-world { position: relative; width: 15rem; height: 21rem; transform-style: preserve-3d; animation: h3-sway 10s ease-in-out infinite; }
+
+.ui3d .h3-floor { position: absolute; left: 50%; top: 50%; width: 26rem; height: 26rem; margin: -13rem 0 0 -13rem; border-radius: 50%; transform: translateY(12.5rem) rotateX(90deg); background: radial-gradient(circle, rgba(166, 139, 255, 0.75) 0%, rgba(124, 77, 255, 0.35) 38%, transparent 68%); box-shadow: 0 0 0 1px rgba(166, 139, 255, 0.3), inset 0 0 60px rgba(255, 95, 176, 0.3); animation: h3-pulse 5s ease-in-out infinite; }
+
+.ui3d .h3-card { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ui3d .h3-edge { position: absolute; inset: 0; border-radius: 1.7rem; background: linear-gradient(160deg, #3a1f9a, #1a0d4a); transform: translateZ(calc(var(--n) * -3px)); }
+.ui3d .h3-edge:last-of-type { box-shadow: 0 40px 70px -20px rgba(124, 77, 255, 0.7); }
+.ui3d .h3-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 1.1rem 1.1rem; border-radius: 1.7rem; transform-style: preserve-3d;
+  background: radial-gradient(130% 70% at 50% 0%, #7c4dff 0%, #2d1470 48%, #100828 100%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 40px rgba(255, 95, 176, 0.15);
+}
+.ui3d .h3-photo { width: 4.8rem; height: 4.8rem; border-radius: 50%; transform: translateZ(46px); background: radial-gradient(circle at 35% 30%, #ffe3f6, #ff6fb5 55%, #7c4dff); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3), 0 18px 28px -6px rgba(255, 95, 176, 0.7); }
+.ui3d .h3-lines { display: flex; flex-direction: column; gap: 0.45rem; width: 100%; align-items: center; transform: translateZ(28px); }
+.ui3d .h3-lines i { display: block; height: 0.7rem; width: 62%; border-radius: 99px; background: rgba(255, 255, 255, 0.85); }
+.ui3d .h3-lines i:last-child { width: 40%; height: 0.55rem; background: rgba(255, 255, 255, 0.4); }
+.ui3d .h3-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; width: 100%; transform: translateZ(58px); }
+.ui3d .h3-btns i { display: block; height: 2.6rem; border-radius: 0.85rem; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 0 rgba(10, 4, 40, 0.7), 0 14px 20px -8px rgba(0, 0, 0, 0.7); }
+.ui3d .h3-btns i:first-child { background: linear-gradient(180deg, #b39bff, #6d3dff); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 0 #3a1fa6, 0 14px 22px -6px rgba(124, 77, 255, 0.8); }
+.ui3d .h3-save { margin-top: auto; width: 100%; height: 2.8rem; border-radius: 0.95rem; transform: translateZ(36px); background: linear-gradient(90deg, #8a5cff, #ff6fb5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 0 #8a1f73, 0 16px 24px -6px rgba(255, 95, 176, 0.7); }
+
+/* the ring of icons: --th turns the ring, every icon turns the opposite way so it always faces you */
+.ui3d .h3-orbit { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--th)); animation: h3-spin 24s linear infinite; }
+.ui3d .h3-item {
+  position: absolute; left: 50%; top: 50%; width: 3.4rem; height: 3.4rem; margin: -1.7rem 0 0 -1.7rem; display: grid; place-items: center; color: #fff; border-radius: 1.05rem;
+  background: linear-gradient(150deg, var(--c1), var(--c2)); border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 1px 1px 0 rgba(0, 0, 30, 0.3), 2px 2px 0 rgba(0, 0, 30, 0.3), 3px 3px 0 rgba(0, 0, 30, 0.3), 4px 4px 0 rgba(0, 0, 30, 0.3), 5px 5px 0 rgba(0, 0, 30, 0.3), 0 22px 30px -8px rgba(0, 0, 0, 0.7);
+  transform: rotateY(var(--a)) translateZ(11rem) translateY(var(--y)) rotateY(calc(-1 * var(--a) - var(--th)));
+}
+.ui3d .h3-item svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.ui3d .h3-chip { position: absolute; padding: 0.5rem 0.9rem; font-size: 0.85rem; font-weight: 700; white-space: nowrap; color: var(--text); background: var(--u-glass); border: 1px solid var(--u-edge); border-radius: 999px; box-shadow: var(--u-shadow-3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ui3d .h3-chip.c1 { top: 1.2rem; right: -4.2rem; transform: translateZ(150px); }
+.ui3d .h3-chip.c2 { bottom: 3rem; left: -5rem; transform: translateZ(130px); }
+
+@media (max-width: 52rem) { .ui3d .h3-scene { height: 27rem; } .ui3d .h3-world { scale: 0.82; } }
+@media (max-width: 30rem) {
+  .ui3d .h3-scene { height: 24rem; }
+  .ui3d .h3-world { scale: 0.68; }
+  .ui3d .h3-chip.c1 { right: -2rem; }
+  .ui3d .h3-chip.c2 { left: -2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui3d .h3-world, .ui3d .h3-orbit, .ui3d .h3-floor { animation: none; }
+  .ui3d .h3-world { transform: rotateY(-22deg) rotateX(3deg); }
+  .ui3d .h3-tilt { transform: none; }
+}

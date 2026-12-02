@@ -1,0 +1,157 @@
+/* "Nova" theme: the whole site rebuilt as a dark 3D space (violet, pink and cyan light on near-black).
+   It sits on top of ui3d.css and re-declares every colour and depth token, so the home page, login, contact, privacy,
+   the client dashboard, the admin panel and the organization panel all change together. Public cards and small websites are NOT touched.
+   Every rule starts with "html" so it wins over the older light/dark rules without editing them.
+   To go back to the old look, remove the "import './theme.css'" lines (5 files). */
+
+html .ui3d, html .ui3d.workspace-ui {
+  color-scheme: dark;
+  --bg: #06040f;
+  --text: #f2efff;
+  --muted: #a9a1cc;
+  --border: rgba(255, 255, 255, 0.13);
+  --accent: #a68bff;
+  --accent-text: #0a0618;
+  --notice-bg: rgba(166, 139, 255, 0.14);
+
+  --u-accent-2: #ff6fb5;
+  --u-surface: rgba(255, 255, 255, 0.065);
+  --u-solid: #181233;
+  --u-glass: rgba(20, 14, 46, 0.72);
+  --u-edge: rgba(255, 255, 255, 0.22);
+  --u-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 6px 14px -4px rgba(0, 0, 0, 0.6);
+  --u-shadow-2: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 3px 0 rgba(8, 4, 24, 0.9), 0 18px 34px -10px rgba(0, 0, 0, 0.75), 0 30px 60px -28px rgba(124, 77, 255, 0.45);
+  --u-shadow-3: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 4px 0 rgba(8, 4, 24, 0.95), 0 26px 46px -12px rgba(0, 0, 0, 0.8), 0 44px 90px -30px rgba(124, 77, 255, 0.6);
+  --u-btn: linear-gradient(180deg, #b39bff 0%, #8156ff 52%, #5f33e6 100%);
+  --u-btn-text: #ffffff;
+  --u-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 0 #3a1fa6, 0 12px 22px -6px rgba(124, 77, 255, 0.7);
+  --u-field: inset 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+  --u-danger: #ff8f9a;
+  --d-grad: linear-gradient(120deg, #a68bff 0%, #ff6fb5 55%, #35d0ff 100%);
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+html body:has(> .ui3d), html body:has(> .ui3d > .shell) { background: #06040f; }
+
+/* ---------- background: aurora and stars far back, a glowing perspective floor in front of them ---------- */
+html .ui3d::before, html .ui3d.workspace-ui::before {
+  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.8) 50%, transparent 52%),
+    radial-gradient(1px 1px at 34% 62%, rgba(255, 255, 255, 0.6) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 58% 14%, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 76% 48%, rgba(255, 255, 255, 0.6) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 90% 80%, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22% 88%, rgba(255, 255, 255, 0.5) 50%, transparent 52%),
+    radial-gradient(60rem 38rem at 6% -10%, rgba(124, 77, 255, 0.4), transparent 62%),
+    radial-gradient(50rem 36rem at 104% 8%, rgba(255, 95, 176, 0.24), transparent 58%),
+    radial-gradient(56rem 40rem at 50% 120%, rgba(53, 208, 255, 0.2), transparent 62%);
+}
+html .ui3d::after {
+  content: ''; position: fixed; left: -60%; right: -60%; bottom: -8vh; height: 58vh; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(150, 110, 255, 0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 110, 255, 0.45) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem; background-position: center bottom;
+  transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 88%); mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+  opacity: 0.55;
+}
+html .ui3d.workspace-ui::after { opacity: 0.22; }
+
+/* ---------- text ---------- */
+html .ui3d a { color: #c4b2ff; }
+html .ui3d ::selection { background: rgba(166, 139, 255, 0.45); color: #fff; }
+html .ui3d .home-grad { background: var(--d-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html .ui3d h1 { text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 12px 40px rgba(124, 77, 255, 0.35); }
+
+/* ---------- raised glass slabs with a visible thick edge ---------- */
+html .ui3d .dash-section, html .ui3d .adm-box, html .ui3d .adm-stat, html .ui3d .page-card, html .ui3d .depth-card,
+html .ui3d.workspace-ui .dash-section, html .ui3d.workspace-ui .adm-box, html .ui3d.workspace-ui .adm-stat {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--border); border-radius: 1.2rem; box-shadow: var(--u-shadow-2);
+  backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+html .ui3d.workspace-ui .adm-scroll, html .ui3d .adm-scroll { background: rgba(255, 255, 255, 0.05); border-color: var(--border); box-shadow: var(--u-shadow-2); }
+
+/* ---------- 3D slab buttons ---------- */
+html .ui3d button, html .ui3d .button, html .ui3d.workspace-ui button, html .ui3d.workspace-ui .button {
+  color: var(--u-btn-text); background: var(--u-btn); border-radius: 0.9rem; box-shadow: var(--u-btn-shadow);
+  transform: translateY(0); text-shadow: 0 1px 0 rgba(20, 0, 80, 0.4);
+}
+html .ui3d button:active:not(:disabled), html .ui3d .button:active, html .ui3d.workspace-ui button:active:not(:disabled), html .ui3d.workspace-ui .button:active {
+  transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 0 #3a1fa6, 0 4px 10px -4px rgba(124, 77, 255, 0.6);
+}
+html .ui3d button.secondary, html .ui3d .button.secondary, html .ui3d.workspace-ui button.secondary, html .ui3d.workspace-ui .button.secondary {
+  color: var(--text); background: rgba(255, 255, 255, 0.09); border: 1px solid var(--border); text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 0 rgba(8, 4, 24, 0.9), 0 12px 20px -8px rgba(0, 0, 0, 0.7);
+}
+html .ui3d button.secondary:active:not(:disabled), html .ui3d .button.secondary:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 0 rgba(8, 4, 24, 0.9); }
+html .ui3d button.link, html .ui3d.workspace-ui button.link { background: none; box-shadow: none; color: #c4b2ff; text-shadow: none; border: 0; transform: none; }
+
+/* ---------- fields pressed into the glass ---------- */
+html .ui3d input, html .ui3d textarea, html .ui3d select,
+html .ui3d.workspace-ui input:not([type='checkbox']):not([type='radio']):not([type='file']), html .ui3d.workspace-ui textarea, html .ui3d.workspace-ui select {
+  color: var(--text); background: rgba(0, 0, 0, 0.38); border: 0; box-shadow: var(--u-field);
+}
+html .ui3d input::placeholder, html .ui3d textarea::placeholder { color: rgba(169, 161, 204, 0.7); }
+html .ui3d input:focus-visible, html .ui3d textarea:focus-visible, html .ui3d select:focus-visible {
+  box-shadow: var(--u-field), 0 0 0 3px rgba(166, 139, 255, 0.55), 0 0 24px rgba(124, 77, 255, 0.45);
+}
+html .ui3d select option, html .adm select option, html .lead-select option { color: #16181d; background: #ffffff; }
+html .ui3d input[type='checkbox'], html .ui3d input[type='radio'] { accent-color: #a68bff; }
+
+/* ---------- notices, badges, progress, tables ---------- */
+html .ui3d .notice { background: var(--notice-bg); border-color: var(--border); }
+html .ui3d .adm-badge, html .ui3d .lead-badge { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+html .ui3d .lead-badge-new { background: var(--u-btn); color: #fff; }
+html .ui3d .adm-fill, html .ui3d .check-bar::-webkit-progress-value { background: var(--d-grad); box-shadow: 0 0 16px rgba(166, 139, 255, 0.7); }
+html .ui3d .check-bar::-moz-progress-bar { background: var(--d-grad); }
+html .ui3d.workspace-ui .adm-fill, html .ui3d.workspace-ui .check-bar::-webkit-progress-value, html .ui3d.workspace-ui .check-bar::-moz-progress-bar { background: var(--d-grad); box-shadow: 0 0 16px rgba(166, 139, 255, 0.7); }
+html .ui3d .adm-stat strong, html .ui3d.workspace-ui .adm-stat strong { background: var(--d-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html .ui3d .adm-table th, html .ui3d.workspace-ui .adm-table th { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+html .ui3d .adm-table tbody tr:hover { background: rgba(166, 139, 255, 0.12); }
+html .ui3d .lead-tab { background: rgba(255, 255, 255, 0.07); color: var(--text); }
+html .ui3d .lead-tab[aria-current='page'] { background: var(--u-btn); color: #fff; }
+html .ui3d .dash-lead { background: rgba(255, 255, 255, 0.05); }
+html .ui3d .dash-themes label { background: rgba(255, 255, 255, 0.07); }
+html .ui3d.workspace-ui .dash-actions, html .ui3d .dash-actions { background: var(--u-glass); border: 1px solid var(--border); box-shadow: var(--u-shadow-3); }
+html .ui3d .dash-qr, html .ui3d.workspace-ui .dash-qr { background: #fff; box-shadow: var(--u-shadow-2); }
+
+/* messages in colours that read on a dark background (the older rules only did that for dark phones) */
+html .ui3d .dash-error, html .ui3d .dash-error-box, html .ui3d .adm-error, html .ui3d .adm-error-box, html .ui3d .adm-bad, html .ui3d .req-error, html .ui3d .req-error-box { color: #ff8f9a; }
+html .ui3d .adm-ok { color: #6ee7a0; }
+html .ui3d .lead-badge-won { border-color: #6fd491; color: #6fd491; }
+html .ui3d .card-editor-eyebrow { color: var(--muted); }
+html .ui3d .card-delete-element { color: #ff8f9a; border-color: #ff8f9a; }
+
+/* ---------- navigation: glass sidebar and dock, glowing active item ---------- */
+html .ui3d.workspace-ui .shell-side, html .ui3d.workspace-ui .shell-mobilebar {
+  background: var(--u-glass); border-color: var(--border); box-shadow: var(--u-shadow-3);
+  backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+html .ui3d.workspace-ui .shell-mobilebar { border-radius: 0; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.8); }
+html .ui3d.workspace-ui .shell-nav-dock { background: var(--u-glass); border-color: var(--border); border-radius: 1.4rem; box-shadow: var(--u-shadow-3); }
+html .ui3d.workspace-ui .shell-nav-more-menu, html .ui3d.workspace-ui .shell-mobile-menu summary, html .ui3d.workspace-ui .shell-nav-menu {
+  background: #1a1438; color: var(--text); border-color: var(--border);
+}
+html .ui3d.workspace-ui .shell-nav a, html .ui3d.workspace-ui .shell-nav-more summary { color: var(--text); }
+html .ui3d.workspace-ui .shell-nav a[aria-current='page'], html .ui3d.workspace-ui .shell-nav-more summary[aria-current='page'] {
+  color: #fff; background: linear-gradient(135deg, rgba(124, 77, 255, 0.85), rgba(255, 95, 176, 0.65)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px -4px rgba(124, 77, 255, 0.7);
+}
+html .ui3d.workspace-ui .shell-nav-more-menu a[aria-current='page'] { box-shadow: none; }
+html .ui3d.workspace-ui .shell-nav-side a:hover:not([aria-current='page']) { background: rgba(255, 255, 255, 0.07); transform: translateX(4px); }
+html .ui3d.workspace-ui .shell-avatar { background: linear-gradient(135deg, #7c4dff, #ff6fb5); color: #fff; }
+html .ui3d.workspace-ui .shell-top .logo-chip, html .ui3d.workspace-ui .shell-side > .logo-chip { background: #ffffff; padding: 0.35rem 0.65rem; box-shadow: var(--u-shadow-1); }
+
+/* ---------- hover: slabs lean toward you ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html .ui3d .dash-section:hover, html .ui3d .adm-box:hover, html .ui3d.workspace-ui .dash-section:hover, html .ui3d.workspace-ui .adm-box:hover {
+    transform: perspective(1100px) translateY(-4px) rotateX(2deg) rotateY(-1.5deg); box-shadow: var(--u-shadow-3);
+  }
+  html .ui3d a.adm-stat:hover, html .ui3d.workspace-ui a.adm-stat:hover { transform: perspective(800px) translateY(-6px) rotateX(5deg) rotateY(-5deg); box-shadow: var(--u-shadow-3); }
+  html .ui3d button:hover:not(:disabled), html .ui3d .button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .ui3d .dash-section:hover, html .ui3d .adm-box:hover, html .ui3d a.adm-stat:hover, html .ui3d button:hover:not(:disabled), html .ui3d .button:hover { transform: none; }
+}

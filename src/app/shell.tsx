@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BRAND } from '@/lib/brand'
 import ShellNav, { type NavItem } from './shell-nav'
 import './ui3d.css'
+import './theme.css'
 
 export default function Shell({
   title,

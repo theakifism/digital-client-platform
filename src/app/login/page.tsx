@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { BRAND } from '@/lib/brand'
 import LoginForm from './login-form'
 import '../ui3d.css'
+import '../theme.css'
 
 export default async function LoginPage() {
   // Already logged in? Skip the form.

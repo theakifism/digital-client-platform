@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BRAND } from '@/lib/brand'
 import '../ui3d.css'
+import '../theme.css'
 
 export const metadata: Metadata = { title: `Privacy notice | ${BRAND.name}` }
 
