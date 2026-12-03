@@ -5,10 +5,6 @@
 @keyframes h3-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
 
 .ui3d .home-head { padding: 0.5rem 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.ui3d .home-nav { display: flex; align-items: center; gap: 0.5rem; }
-.ui3d .home-nav-link { display: none; padding: 0.5rem 0.8rem; font-weight: 600; text-decoration: none; color: var(--text); border-radius: 0.8rem; }
-.ui3d .home-nav-link:hover { background: rgba(255, 255, 255, 0.08); }
-@media (min-width: 40rem) { .ui3d .home-nav-link { display: inline-block; } }
 .ui3d .home-head .home-brand-mark {
   position: relative; isolation: isolate; padding: 0; border: 0; background: transparent; box-shadow: none;
   transform: perspective(900px) rotateX(8deg) rotateY(-9deg); transform-style: preserve-3d; transition: transform 0.3s ease, filter 0.3s ease;

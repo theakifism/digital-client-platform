@@ -24,9 +24,6 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={BRAND.logo} alt={BRAND.name} width={BRAND.logoWidth} height={BRAND.logoHeight} />
           </span>
-          <nav className="home-nav" aria-label="Main">
-            <a href="#how" className="home-nav-link">How it works</a>
-          </nav>
         </header>
 
         <section className="home-hero">
