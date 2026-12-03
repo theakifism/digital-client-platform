@@ -20,14 +20,12 @@ export default function HomePage() {
       <PageDepth />
       <main className="home">
         <header className="home-head">
-          <span className="logo-chip">
+          <span className="logo-chip home-brand-mark">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={BRAND.logo} alt={BRAND.name} width={BRAND.logoWidth} height={BRAND.logoHeight} />
           </span>
           <nav className="home-nav" aria-label="Main">
             <a href="#how" className="home-nav-link">How it works</a>
-            <Link href="/contact" className="home-nav-link">Request a card</Link>
-            <Link href="/login" className="button home-head-login">Client login</Link>
           </nav>
         </header>
 
